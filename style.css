@@ -1,0 +1,54 @@
+body {
+    font-family: sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #f0f0f0;
+    margin: 0;
+}
+
+.card-container {
+    perspective: 1000px; /* Necesario para efectos 3D */
+}
+
+.card {
+    width: 300px;
+    height: 200px;
+    background-color: #3498db;
+    color: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    
+    /* Propiedades de transición */
+    transition: all 0.4s ease-in-out;
+    transform: scale(1);
+    cursor: pointer;
+}
+
+/* Efecto al pasar el mouse por encima */
+.card:hover {
+    background-color: #e74c3c;
+    transform: scale(1.1) rotateY(15deg); /* Escala y rota */
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+}
+
+/* Animación al hacer clic */
+.card:active {
+    background-color: #c0392b;
+    transform: scale(0.95); /* Se encoge un poco */
+    animation: shake 0.5s ease-in-out;
+}
+
+/* Definición de la animación de "shake" */
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-5px); }
+    40%, 80% { transform: translateX(5px); }
+}
